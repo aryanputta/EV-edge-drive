@@ -1,13 +1,6 @@
 # Ev-EDGE-DRIVE
 
 **Deadline-constrained autonomy runtime** that dynamically selects compute placement, model size, and communication policy under unstable 6G-like wireless conditions and constrained onboard compute.
-
----
-
-## Thesis
-
-Design a runtime that minimizes critical task deadline violations while jointly optimizing latency, compute usage, and bandwidth — even under network failures, compute overload, and burst task arrivals.
-
 ---
 
 ## Architecture
@@ -144,11 +137,6 @@ data/results/
 ```
 
 ---
-
-## Resume Bullet
-
-> Built a deadline-constrained autonomy runtime that jointly optimized local inference, edge offloading, and model scaling under unstable wireless conditions using an LSTM network predictor and risk-constrained policy engine — reducing critical task deadline violations by ≥25% vs static baselines and maintaining robustness under 5 distinct network/compute failure scenarios validated through ablation study.
-
 ---
 
 ## Target Success Criteria
