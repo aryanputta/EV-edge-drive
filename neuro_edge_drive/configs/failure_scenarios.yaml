@@ -1,0 +1,39 @@
+scenarios:
+  sudden_collapse:
+    description: "Network latency spikes to max and packet loss jumps to 80%"
+    trigger_step: 2000
+    duration_steps: 500
+    latency_override_ms: 150.0
+    packet_loss_override: 0.80
+    bandwidth_override_mbps: 0.5
+
+  burst_packet_loss:
+    description: "Short burst of extreme packet loss"
+    trigger_step: 3000
+    duration_steps: 100
+    latency_override_ms: null
+    packet_loss_override: 0.95
+    bandwidth_override_mbps: null
+
+  compute_overload:
+    description: "Onboard compute saturated — queue fills up"
+    trigger_step: 4000
+    duration_steps: 300
+    compute_load_override: 1.0   # 100% utilization
+    extra_task_rate: 2.0         # 2x task arrival
+
+  high_arrival_rate:
+    description: "Burst of task arrivals"
+    trigger_step: 5000
+    duration_steps: 200
+    task_arrival_rate_override: 0.95
+
+  prediction_error:
+    description: "Predictor receives corrupted/noisy input (simulates sensor fault)"
+    trigger_step: 6000
+    duration_steps: 150
+    predictor_noise_std: 50.0   # large noise injected into predictor features
+
+recovery:
+  grace_period_steps: 50        # steps after failure before measuring recovery
+  recovery_threshold: 0.05      # deadline miss rate below this = recovered

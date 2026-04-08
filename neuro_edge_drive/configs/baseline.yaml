@@ -1,0 +1,70 @@
+simulation:
+  seed: 42
+  timesteps: 10000
+  task_arrival_rate: 0.7       # probability of task arriving each timestep
+  dt: 0.01                     # seconds per timestep
+
+network:
+  latency_min_ms: 5.0
+  latency_max_ms: 150.0
+  bandwidth_min_mbps: 1.0
+  bandwidth_max_mbps: 100.0
+  packet_loss_min: 0.0
+  packet_loss_max: 0.15
+  jitter_std_ms: 5.0
+  blockage_prob: 0.02
+  blockage_duration_steps: 20
+  scenario: "normal"           # normal | congestion | burst_loss | degradation
+
+compute:
+  local_gpu_base_ms: 10.0      # base inference time for SMALL model
+  edge_base_ms: 3.0            # edge compute base time
+  queue_depth_max: 20
+  load_spike_prob: 0.05
+  load_spike_magnitude: 3.0
+
+tasks:
+  critical_deadline_ms: 50.0
+  medium_deadline_ms: 100.0
+  low_deadline_ms: 500.0
+  priority_weights:
+    CRITICAL: 10
+    MEDIUM:   3
+    LOW:      1
+
+model_scaling:
+  small:
+    inference_multiplier: 1.0
+    accuracy_proxy: 0.72
+    data_size_factor: 0.5
+  medium:
+    inference_multiplier: 2.5
+    accuracy_proxy: 0.86
+    data_size_factor: 1.0
+  large:
+    inference_multiplier: 5.0
+    accuracy_proxy: 0.94
+    data_size_factor: 2.0
+
+predictor:
+  window_size: 16
+  model_type: "lstm"           # linear | lstm | transformer
+  hidden_dim: 64
+  num_layers: 2
+  train_steps: 200
+  learning_rate: 0.001
+
+policy:
+  type: "rule_ml"              # rule_ml | rl | heuristic
+  risk_threshold: 0.65
+  fallback_to_local: true
+  rl_checkpoint: null
+
+transport:
+  tcp_retransmit_delay_ms: 20.0
+  udp_loss_penalty_ms: 0.0     # no retransmit — deadline just fails
+
+benchmark:
+  output_dir: "data/results"
+  save_csv: true
+  save_parquet: true

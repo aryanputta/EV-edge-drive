@@ -1,0 +1,2 @@
+[console_scripts]
+ev-edge-drive = neuro_edge_drive.main:main
